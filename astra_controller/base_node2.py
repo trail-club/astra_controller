@@ -71,7 +71,7 @@ PARAMS = {
     "left_sign": -1,  # motor turn direction for forward wheel roll
     "right_sign": 1,
     "wheel_diameter": 0.139,  # [m]
-    "wheel_separation": 0.44,  # [m]
+    "wheel_separation": 0.436,  # [m]
     "rate_hz": 20.0,
     "cmd_timeout": 0.5,  # [s]
     "max_lead_turns": 2.0,  # [turn]
