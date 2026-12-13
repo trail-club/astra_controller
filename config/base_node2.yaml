@@ -9,8 +9,8 @@
     right_axis: 1
     left_sign: -1            # CAN LEFT_INSTALL_DIR
     right_sign: 1            # CAN RIGHT_INSTALL_DIR
-    wheel_diameter: 0.139    # CAN WHEEL_D [m]
-    wheel_separation: 0.44   # CAN WHEEL_BASE [m]
+    wheel_diameter: 0.139    # CAN WHEEL_D [m], also Astra.STEP and the robot
+    wheel_separation: 0.436  # [m] tire mid-planes in Astra.STEP, checked on the robot (CAN WHEEL_BASE: 0.44)
     rate_hz: 20.0
     cmd_timeout: 0.5
     max_lead_turns: 2.0      # CAN MAX_POS_DIFF_IN_TURNS
