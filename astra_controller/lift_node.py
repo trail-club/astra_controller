@@ -108,14 +108,21 @@ def main(args=None):
     def home(request, response):
         logger.info("Homing")
         response.success, response.message = lift_controller.home()
-        (logger.info if response.success else logger.error)(response.message)
+        # One call site per severity: rclpy refuses a severity change at one.
+        if response.success:
+            logger.info(response.message)
+        else:
+            logger.error(response.message)
         return response
     node.create_service(std_srvs.srv.Trigger, 'home', home, callback_group=rclpy.callback_groups.MutuallyExclusiveCallbackGroup())
 
     if node.get_parameter('home_on_start').value and not lift_controller.legacy:
         logger.info("Homing on start")
         ok, message = lift_controller.home()
-        (logger.info if ok else logger.error)(message)
+        if ok:
+            logger.info(message)
+        else:
+            logger.error(message)
 
     executor = rclpy.executors.MultiThreadedExecutor()
     executor.add_node(node)
