@@ -9,6 +9,8 @@
   
   <depend>astra_controller_interfaces</depend>
   <depend>simple_cap</depend>
+  <depend>std_srvs</depend>
+  <depend>diagnostic_msgs</depend>
 
   <test_depend>ament_copyright</test_depend>
   <test_depend>ament_flake8</test_depend>
